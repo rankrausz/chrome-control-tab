@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Ctrl-Tab Switcher",
+  "version": "1.0.0",
+  "description": "Switch between recently used Chrome tabs with Ctrl+Tab after a one-time setup.",
+  "minimum_chrome_version": "121",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["tabs", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*", "file:///*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "commands": {
+    "cycle-next": {
+      "description": "Next tab (most recently used first)"
+    },
+    "cycle-prev": {
+      "description": "Previous tab (reverse order)"
+    }
+  },
+  "options_page": "setup.html"
+}

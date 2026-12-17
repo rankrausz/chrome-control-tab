@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ctrl-Tab Switcher setup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg:#f5f5f7; --card:#fff; --fg:#1d1d1f; --muted:#595960; --line:rgba(0,0,0,.10); --accent:#0958dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161618; --card:#222225; --fg:#f5f5f7; --muted:#b2b2b8; --line:rgba(255,255,255,.14); } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, sans-serif; }
+  main { max-width:660px; margin:48px auto; padding:0 16px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:17px; margin:0 0 8px; }
+  p { color:var(--muted); margin:0 0 16px; }
+  .card { background:var(--card); border-radius:12px; padding:18px 20px; box-shadow:0 0 0 1px var(--line); margin-bottom:16px; }
+  dl { display:grid; grid-template-columns:1fr auto; gap:8px 16px; margin:0; }
+  dd { margin:0; font-weight:600; }
+  ol { padding-left:22px; margin:0 0 16px; }
+  li { margin:8px 0; }
+  pre { background:var(--bg); border-radius:8px; padding:14px; overflow-x:auto; }
+  button { font:inherit; padding:6px 12px; border-radius:8px; border:0; background:var(--accent); color:#fff; cursor:pointer; }
+  kbd, code { font-size:.92em; }
+  .note { margin:16px 0 0; }
+  #copy-status { margin-inline-start:8px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ctrl-Tab Switcher</h1>
+  <p>Hold Control and press Tab to move through recently used tabs. Add Shift to go backwards. Release Control to switch, or press Escape to cancel.</p>
+  <section class="card">
+    <h2>Current shortcuts</h2>
+    <dl>
+      <dt>Next recent tab</dt><dd id="next">Checking…</dd>
+      <dt>Previous recent tab</dt><dd id="previous">Checking…</dd>
+    </dl>
+  </section>
+  <section class="card">
+    <h2>Set up Ctrl+Tab</h2>
+    <p>Chrome's shortcut picker reserves Tab. This one-time setup sets the two shortcut bindings for this extension using Chrome's internal shortcut settings.</p>
+    <ol>
+      <li><button id="shortcuts" type="button">Open Chrome keyboard shortcuts</button></li>
+      <li>Open the DevTools Console on that page with <kbd>Command+Option+J</kbd> on macOS or <kbd>Ctrl+Shift+J</kbd> on Windows and Linux.</li>
+      <li>Inspect the code below, then run it in that Console. It changes only the two shortcut settings for this installation.</li>
+    </ol>
+    <pre id="snippet" tabindex="0"></pre>
+    <button id="copy" type="button">Copy setup code</button><span id="copy-status" role="status"></span>
+    <p class="note">Return to this tab to check the bindings. Reload any web tabs that were already open when you installed the extension to enable their overlay.</p>
+  </section>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
